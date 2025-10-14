@@ -6,7 +6,8 @@ package bibliotheque;
 public class Livre {
     private String titre;
     private String auteur;
-    private int anneePublication;
+    /** Année de publication */
+    private int anneePub;
     private boolean disponible;
 
     /**
@@ -14,9 +15,9 @@ public class Livre {
      *
      * @param titre le titre du livre
      * @param auteur l'auteur du livre
-     * @param anneePublication l'année de publication du livre
+     * @param anneePub l'année de publication du livre
      */
-    public Livre(String titre, String auteur, int anneePublication) {
+    public Livre(String titre, String auteur, int anneePub) {
         // TODO: Initialiser les attributs
         // Le livre doit être disponible par défaut
     }
@@ -46,7 +47,7 @@ public class Livre {
      *
      * @return l'année de publication
      */
-    public int getAnneePublication() {
+    public int getAnneePub() {
         // TODO: Retourner l'année de publication
         return 0;
     }

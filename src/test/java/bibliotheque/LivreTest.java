@@ -20,7 +20,7 @@ class LivreTest {
     void testConstructeurEtGetters() {
         assertEquals("1984", livre.getTitre(), "Le titre devrait être '1984'");
         assertEquals("George Orwell", livre.getAuteur(), "L'auteur devrait être 'George Orwell'");
-        assertEquals(1949, livre.getAnneePublication(), "L'année de publication devrait être 1949");
+        assertEquals(1949, livre.getAnneePub(), "L'année de publication devrait être 1949");
     }
 
     @Test
