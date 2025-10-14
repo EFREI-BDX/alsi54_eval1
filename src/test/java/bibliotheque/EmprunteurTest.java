@@ -122,4 +122,20 @@ class EmprunteurTest {
         assertTrue(emprunteur.peutEmprunter(), "L'emprunteur devrait pouvoir emprunter après un retour");
         assertTrue(emprunteur.ajouterLivre(livre4), "L'emprunt d'un nouveau livre devrait réussir");
     }
+
+    @Test
+    void testTroisLivresDifferents() {
+        // Emprunter exactement 3 livres
+        emprunteur.ajouterLivre(livre1);
+        emprunteur.ajouterLivre(livre2);
+        emprunteur.ajouterLivre(livre3);
+
+        // Vérifier que la liste contient bien les 3 livres
+        List<Livre> livres = emprunteur.getLivresEmpruntes();
+        assertEquals(3, livres.size(), "La liste devrait contenir exactement 3 livres");
+        assertTrue(livres.contains(livre1), "La liste devrait contenir livre1");
+        assertTrue(livres.contains(livre2), "La liste devrait contenir livre2");
+        assertTrue(livres.contains(livre3), "La liste devrait contenir livre3");
+        assertFalse(livres.contains(livre4), "La liste ne devrait pas contenir livre4");
+    }
 }

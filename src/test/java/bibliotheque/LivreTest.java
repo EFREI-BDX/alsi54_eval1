@@ -4,6 +4,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+
 /**
  * Tests unitaires pour la classe Livre.
  */
@@ -64,5 +67,27 @@ class LivreTest {
         // Second cycle
         assertTrue(livre.emprunter(), "Second emprunt après retour devrait réussir");
         assertFalse(livre.estDisponible(), "Le livre ne devrait pas être disponible");
+    }
+
+    @Test
+    void testAttributsImmutables() throws NoSuchFieldException {
+        Field titrefield = Livre.class.getDeclaredField("titre");
+        Field auteurField = Livre.class.getDeclaredField("auteur");
+        Field anneePubField = Livre.class.getDeclaredField("anneePub");
+
+        assertTrue(Modifier.isFinal(titrefield.getModifiers()),
+                "L'attribut 'titre' devrait être immuable");
+        assertTrue(Modifier.isFinal(auteurField.getModifiers()),
+                "L'attribut 'auteur' devrait être immuable");
+        assertTrue(Modifier.isFinal(anneePubField.getModifiers()),
+                "L'attribut 'anneePub' devrait être immuable");
+    }
+
+    @Test
+    void testRetournerLivreDisponible() {
+        // Un livre disponible qui n'a jamais été emprunté reste disponible après retour
+        assertTrue(livre.estDisponible(), "Le livre devrait être disponible initialement");
+        livre.retourner();
+        assertTrue(livre.estDisponible(), "Le livre devrait rester disponible après un retour sans emprunt");
     }
 }
