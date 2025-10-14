@@ -4,11 +4,11 @@ package bibliotheque;
  * Représente un livre dans la bibliothèque.
  */
 public class Livre {
-    private String titre;
-    private String auteur;
+    String titre;
+    String auteur;
     /** Année de publication */
-    private int anneePub;
-    private boolean disponible;
+    int anneePub;
+    boolean disponible;
 
     /**
      * Constructeur pour créer un livre.

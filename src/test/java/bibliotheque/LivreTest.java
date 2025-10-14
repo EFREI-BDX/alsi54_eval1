@@ -90,4 +90,44 @@ class LivreTest {
         livre.retourner();
         assertTrue(livre.estDisponible(), "Le livre devrait rester disponible après un retour sans emprunt");
     }
+
+    @Test
+    void testVisibiliteAttributs() throws NoSuchFieldException {
+        Field titreField = Livre.class.getDeclaredField("titre");
+        Field auteurField = Livre.class.getDeclaredField("auteur");
+        Field anneePubField = Livre.class.getDeclaredField("anneePub");
+        Field disponibleField = Livre.class.getDeclaredField("disponible");
+
+        assertTrue(Modifier.isPrivate(titreField.getModifiers()),
+                "L'attribut 'titre' devrait être private");
+        assertTrue(Modifier.isPrivate(auteurField.getModifiers()),
+                "L'attribut 'auteur' devrait être private");
+        assertTrue(Modifier.isPrivate(anneePubField.getModifiers()),
+                "L'attribut 'anneePub' devrait être private");
+        assertTrue(Modifier.isPrivate(disponibleField.getModifiers()),
+                "L'attribut 'disponible' devrait être private");
+    }
+
+    @Test
+    void testVisibiliteMethodesMutantes() throws NoSuchMethodException {
+        java.lang.reflect.Method emprunterMethod = Livre.class.getDeclaredMethod("emprunter");
+        java.lang.reflect.Method retournerMethod = Livre.class.getDeclaredMethod("retourner");
+
+        int emprunterMod = emprunterMethod.getModifiers();
+        int retournerMod = retournerMethod.getModifiers();
+
+        assertFalse(Modifier.isPublic(emprunterMod),
+                "La méthode 'emprunter' ne devrait pas être public - seul Emprunteur (dans le même package) doit pouvoir modifier l'état du livre");
+        assertFalse(Modifier.isPrivate(emprunterMod),
+                "La méthode 'emprunter' ne devrait pas être private - Emprunteur doit pouvoir y accéder");
+        assertFalse(Modifier.isProtected(emprunterMod),
+                "La méthode 'emprunter' ne devrait pas être protected - visibilité package suffit");
+
+        assertFalse(Modifier.isPublic(retournerMod),
+                "La méthode 'retourner' ne devrait pas être public - seul Emprunteur (dans le même package) doit pouvoir modifier l'état du livre");
+        assertFalse(Modifier.isPrivate(retournerMod),
+                "La méthode 'retourner' ne devrait pas être private - Emprunteur doit pouvoir y accéder");
+        assertFalse(Modifier.isProtected(retournerMod),
+                "La méthode 'retourner' ne devrait pas être protected - visibilité package suffit");
+    }
 }
