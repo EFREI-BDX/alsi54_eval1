@@ -106,4 +106,17 @@ public class Emprunteur {
         // (ne pas retourner directement livresEmpruntes pour respecter l'encapsulation)
         return null;
     }
+
+    /**
+     * Recherche un livre emprunté par son titre.
+     *
+     * @param titre le titre du livre à rechercher
+     * @return le livre trouvé, ou null si aucun livre avec ce titre n'est emprunté
+     */
+    public Livre rechercherLivreParTitre(String titre) {
+        // TODO: Parcourir la liste des livres empruntés
+        // Retourner le livre dont le titre correspond (ignorez la casse)
+        // Retourner null si aucun livre ne correspond
+        return null;
+    }
 }

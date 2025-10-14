@@ -138,4 +138,27 @@ class EmprunteurTest {
         assertTrue(livres.contains(livre3), "La liste devrait contenir livre3");
         assertFalse(livres.contains(livre4), "La liste ne devrait pas contenir livre4");
     }
+
+    @Test
+    void testRechercherLivreParTitre() {
+        emprunteur.ajouterLivre(livre1);
+        emprunteur.ajouterLivre(livre2);
+
+        Livre trouve = emprunteur.rechercherLivreParTitre("1984");
+        assertNotNull(trouve, "Le livre '1984' devrait être trouvé");
+        assertEquals("1984", trouve.getTitre(), "Le titre du livre trouvé devrait être '1984'");
+
+        Livre nonTrouve = emprunteur.rechercherLivreParTitre("Inexistant");
+        assertNull(nonTrouve, "Aucun livre ne devrait être trouvé pour un titre inexistant");
+    }
+
+    @Test
+    void testRechercherLivreIgnoreCase() {
+        emprunteur.ajouterLivre(livre2);
+        emprunteur.ajouterLivre(livre3);
+
+        Livre trouve = emprunteur.rechercherLivreParTitre("fahrenheit 451");
+        assertNotNull(trouve, "La recherche devrait ignorer la casse");
+        assertEquals("Fahrenheit 451", trouve.getTitre());
+    }
 }
