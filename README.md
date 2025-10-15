@@ -13,6 +13,7 @@ Le code contient des classes avec des méthodes à compléter (marquées par des
 Implémenter les méthodes manquantes dans les classes suivantes :
 - **Livre** : représente un livre avec un système d'emprunt/retour
 - **Emprunteur** : représente une personne qui emprunte des livres (maximum 3 livres)
+- **ScenarioBibliotheque** : Scénarios d'utilisation des classes Livre et Emprunteur.
 
 ## Instructions
 
@@ -34,7 +35,8 @@ Barème : 1 point par test validé.
 
 ### 4. Commit & Push
 
-[!IMPORTANT]  
+**!! IMPORTANT !!** 
+
 Avant la fin du temps imparti : 
 1. résolvez les erreurs de compilation éventuelles
 2. committez vos changements 
