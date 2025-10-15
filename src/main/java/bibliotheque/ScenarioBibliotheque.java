@@ -42,13 +42,7 @@ public class ScenarioBibliotheque {
      * @return un tableau contenant [emprunteur, livre1, livre2]
      */
     public Object[] scenarioEmpruntEtRetour() {
-        // TODO: Créer deux livres (livre1 et livre2)
-
-        // TODO: Créer un emprunteur
-
-        // TODO: Emprunter livre1 et l'ajouter à l'emprunteur
-
-        // TODO: Emprunter livre2 et l'ajouter à l'emprunteur
+        // TODO: copier/coller le code que vous avez complété dans scenarioEmpruntDeuxLivres (sauf le return)
 
         // TODO: Retirer livre1 de l'emprunteur (appeler retirerLivre())
 

@@ -31,7 +31,8 @@ Remplacez chaque commentaire `// TODO:` par l'implémentation appropriée.
 Dans IntelliJ, clic droit sur le dossier "test/java/bibliotheque" -> "Run Tests"
 
 Tous les tests doivent passer pour valider votre implémentation.
-Barème : 1 point par test validé.
+
+__Barème__ : (15 / nombre de tests total) = 0.6 points par test validé.
 
 ### 4. Commit & Push
 
