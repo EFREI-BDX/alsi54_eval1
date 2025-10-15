@@ -30,7 +30,7 @@ jobs:
         if: always()
         with:
           files: |
-            test-results/**/*.xml
+            target/surefire-reports/**/*.xml
           check_run: false
           comment_title: "Multi-Assignment Test Results"
           json_file: test-results.json
