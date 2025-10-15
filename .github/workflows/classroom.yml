@@ -40,19 +40,6 @@ jobs:
           report_individual_runs: true
           deduplicate_classes_by_file_name: false
 
-      - name: Generate Test Report
-        if: always()
-        run: |
-          python3 scripts/generate_report.py test-results.json > test-report.md
-          cat test-report.md
-
-      - name: Post Test Report as Commit Comment
-        uses: peter-evans/commit-comment@v3
-        if: always()
-        with:
-          body-path: test-report.md
-          token: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Notify GitHub Classroom of results
         if: always()
         run: |
